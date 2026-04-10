@@ -1,0 +1,81 @@
+// Version: 1.0.0
+type BookingId__572944220 = Text;
+type BookingStatus__96719981 = {#Cancelled; #Confirmed; #Paid; #Pending};
+type Booking__753903109 =
+  {
+    checkIn : Timestamp__301639476;
+    checkOut : Timestamp__301639476;
+    confirmationNumber : Text;
+    createdAt : Timestamp__301639476;
+    guestCount : Nat;
+    id : BookingId__572944220;
+    roomId : RoomId__905989824;
+    status : BookingStatus__96719981;
+    totalPrice : Float;
+    userId : UserId__158757552
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type RoomId__905989824 = Text;
+type RoomType__526206327 = {#Deluxe; #Double; #Single; #Suite};
+type Room__868172120 =
+  {
+    amenities : [Text];
+    capacity : Nat;
+    createdAt : Timestamp__301639476;
+    description : Text;
+    id : RoomId__905989824;
+    imageUrls : [Text];
+    isAvailable : Bool;
+    name : Text;
+    pricePerNight : Float;
+    roomType : RoomType__526206327
+  };
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserRole__451090586 = {#Admin; #User};
+type User__640040378 =
+  {
+    createdAt : Timestamp__301639476;
+    email : Text;
+    fullName : Text;
+    hashedPassword : Text;
+    id : UserId__158757552;
+    isActive : Bool;
+    phone : Text;
+    role : UserRole__451090586
+  };
+actor {
+  stable bookingStore :
+    {
+      var root : Node__46230540<BookingId__572944220, Booking__753903109>;
+      var size : Nat__490723111
+    };
+  stable emailIndex :
+    {
+      var root : Node__46230540<Text, UserId__158757552>;
+      var size : Nat__490723111
+    };
+  stable roomBookingIndex :
+    {
+      var root : Node__46230540<RoomId__905989824, [BookingId__572944220]>;
+      var size : Nat__490723111
+    };
+  stable roomStore :
+    {
+      var root : Node__46230540<RoomId__905989824, Room__868172120>;
+      var size : Nat__490723111
+    };
+  stable userStore :
+    {
+      var root : Node__46230540<UserId__158757552, User__640040378>;
+      var size : Nat__490723111
+    }
+};

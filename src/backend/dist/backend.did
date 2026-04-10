@@ -1,0 +1,129 @@
+type UserRole = 
+ variant {
+   Admin;
+   User;
+ };
+type UserResult = 
+ variant {
+   err: text;
+   ok: User;
+ };
+type UserId = principal;
+type User = 
+ record {
+   createdAt: Timestamp;
+   email: text;
+   fullName: text;
+   hashedPassword: text;
+   id: UserId;
+   isActive: bool;
+   phone: text;
+   role: UserRole;
+ };
+type Timestamp = int;
+type RoomType = 
+ variant {
+   Deluxe;
+   Double;
+   Single;
+   Suite;
+ };
+type RoomResult = 
+ variant {
+   err: text;
+   ok: Room;
+ };
+type RoomId = text;
+type Room = 
+ record {
+   amenities: vec text;
+   capacity: nat;
+   createdAt: Timestamp;
+   description: text;
+   id: RoomId;
+   imageUrls: vec text;
+   isAvailable: bool;
+   name: text;
+   pricePerNight: float64;
+   roomType: RoomType;
+ };
+type BookingStatus = 
+ variant {
+   Cancelled;
+   Confirmed;
+   Paid;
+   Pending;
+ };
+type BookingResult = 
+ variant {
+   err: text;
+   ok: Booking;
+ };
+type BookingId = text;
+type Booking = 
+ record {
+   checkIn: Timestamp;
+   checkOut: Timestamp;
+   confirmationNumber: text;
+   createdAt: Timestamp;
+   guestCount: nat;
+   id: BookingId;
+   roomId: RoomId;
+   status: BookingStatus;
+   totalPrice: float64;
+   userId: UserId;
+ };
+type AdminStats = 
+ record {
+   activeRooms: nat;
+   availableRooms: nat;
+   revenue: float64;
+   totalBookings: nat;
+   totalUsers: nat;
+ };
+service : {
+  adminAddRoom: (name: text, description: text, pricePerNight: float64,
+   capacity: nat, amenities: vec text, imageUrls: vec text, roomType:
+   RoomType) -> (RoomResult);
+  adminDeleteRoom: (id: RoomId) -> (variant {
+                                      err: text;
+                                      ok: bool;
+                                    });
+  adminGetAllBookings: () -> (vec Booking);
+  adminGetAllUsers: () -> (vec User);
+  adminGetStats: () -> (AdminStats);
+  adminSeedRooms: () -> (text);
+  adminSetUserRole: (userId: UserId, role: UserRole) -> (UserResult);
+  adminUpdateBookingStatus: (bookingId: BookingId, status: BookingStatus) ->
+   (BookingResult);
+  adminUpdateRoom: (id: RoomId, name: text, description: text, pricePerNight:
+   float64, capacity: nat, amenities: vec text, imageUrls: vec text,
+   isAvailable: bool, roomType: RoomType) -> (RoomResult);
+  cancelBooking: (bookingId: BookingId) -> (BookingResult);
+  checkRoomAvailability: (roomId: RoomId, checkIn: int, checkOut: int) ->
+   (bool) query;
+  createBooking: (roomId: RoomId, checkIn: int, checkOut: int, guestCount:
+   nat) -> (BookingResult);
+  getAllRooms: () -> (vec Room) query;
+  getMyBookings: () -> (vec Booking);
+  getMyProfile: () -> (variant {
+                         err: text;
+                         ok: User;
+                       });
+  getRoomById: (id: RoomId) -> (RoomResult) query;
+  loginUser: (email: text, password: text) -> (variant {
+                                                 err: text;
+                                                 ok: User;
+                                               });
+  registerUser: (email: text, password: text, fullName: text, phone: 
+   text) -> (UserResult);
+  searchRooms: (searchText: text, minPrice: opt float64, maxPrice:
+   opt float64, capacity: opt nat, roomType: opt RoomType) ->
+   (vec Room) query;
+  simulatePayment: (bookingId: BookingId, cardNumber: text, cardExpiry:
+   text) -> (variant {
+               err: text;
+               ok: text;
+             });
+  updateMyProfile: (fullName: text, phone: text, email: text) -> (UserResult);
+}

@@ -1,0 +1,27 @@
+{
+  "overview": "StayEase is a professional guest house booking platform with a blue/white sky theme. Browse rooms with image galleries, check real-time availability, make bookings with date range pickers, manage your reservations from a personal dashboard, and let admins run operations from a full management panel — all on the Internet Computer.",
+  "features": [
+    "Home page with hero section and featured rooms",
+    "Rooms listing with search and filter by price, amenities, availability",
+    "Room detail pages with image gallery and booking CTA",
+    "Interactive date range picker with double-booking prevention",
+    "Simulated payment checkout flow",
+    "User dashboard to view and cancel bookings",
+    "Admin panel: manage rooms, bookings, users, and view statistics",
+    "Internet Identity authentication with role-based access",
+    "Room image storage via object-storage",
+    "Responsive blue/white sky-themed design with smooth animations"
+  ],
+  "category": "travel-hospitality",
+  "tags": [
+    "booking",
+    "hotel",
+    "guest-house",
+    "travel",
+    "hospitality",
+    "admin-panel",
+    "react",
+    "motoko"
+  ],
+  "last_updated": "2026-04-10T10:42:06.415Z"
+}
